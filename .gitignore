@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+.cache/
+out/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+src/
+public/
+assets/

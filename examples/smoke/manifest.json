@@ -1,0 +1,14 @@
+{
+  "episode": "本地流程验证",
+  "fps": 30,
+  "typography": "pingfang",
+  "audio": "voice/smoke.wav",
+  "segments": [{
+    "id": "paper",
+    "component": "T18",
+    "start": 0,
+    "end": 3,
+    "props": {"src":"fixtures/harness2/contract-clause.png","title":"合成合同"},
+    "candidates": [{"id":"T18","why":"提供合同静帧"},{"id":"T126","why":"用于实时录屏"},{"id":"T124","why":"适合简洁取证"}]
+  }]
+}
