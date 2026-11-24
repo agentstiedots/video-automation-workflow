@@ -18,3 +18,9 @@
 新一期在 `episodes/<期号>/` 放入 `script.md`、`manifest.json`、`audio/timeline.json` 与引用的本地素材。运行 `npm run pipeline -- episodes/<期号>`。从首次命令生成的日志定位失败步骤，可指定 `--from <步骤>` 继续。选题调研、逐字稿、素材取证与角色编排由技能驱动。渲染脚本从已经确认的逐字稿、配音与画面清单开始。
 
 使用 MiniMax 或 API 评审时按 `.env.example` 配置本机凭证。有已确认的声线时按配音技能复用已有 voice ID 与音轨。实际声线、语音文件、工作区密钥和创作者参考视频在本机管理。
+
+## 混合渲染段落
+
+用 Remotion 或 HyperFrames 将各段渲成同尺寸、同帧率的 MP4。HyperFrames 可使用 `npx --package=hyperframes@0.9.84 hyperframes render <项目目录> --fps 60 --output <片段.mp4>`。准备一份 JSON 清单并运行 `node scripts/assemble-sections.mjs <清单.json> <新成片.mp4>`。字幕由各画面源保留，音轨统一从原母带映射。脚本核对每段帧范围、输出帧数和解码。
+
+清单使用 `{"fps":60,"width":1920,"height":1080,"audio":"voice.m4a","clips":[{"path":"opening.mp4","endFrame":886},{"path":"verified.mp4"},{"path":"tickets.mp4","startFrame":1196},{"path":"ending.mp4"}]}`。路径相对清单，右端点为开区间。已有 AAC 主音轨时直接复用码流。

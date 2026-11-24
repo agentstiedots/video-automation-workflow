@@ -1,7 +1,7 @@
 {
   "motion": {
     "repository": "https://github.com/l17396917969-cell/video-motion-library.git",
-    "revision": "ee9b8e3a5a922ddfae58fe10f1cd20a2fc7e0f13"
+    "revision": "bf81ed25c92a141c1ae2a646c5bf671c802710eb"
   },
   "mascot": {
     "repository": "https://github.com/l17396917969-cell/video-pixel-mascot.git",
