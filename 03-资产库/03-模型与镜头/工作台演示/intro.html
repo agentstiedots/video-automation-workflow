@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>同一张客户页的修前修后</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC",sans-serif}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse at 93% 80%,#493451,transparent 50%),radial-gradient(ellipse at 13% 0%,#43375d,transparent 61%),#191725;color:#f9f0ff}
+#eyebrow{position:absolute;left:45px;top:27px;color:#ebd8f0;font-size:17px;font-weight:630;letter-spacing:.04em}
+#eyebrow b{color:#ffcae5}
+h1{position:absolute;left:43px;top:51px;margin:0;font-size:56px;font-weight:760;letter-spacing:-.065em;line-height:1.15}
+.label{position:absolute;top:141px;height:41px;display:flex;align-items:center;gap:10px;color:#f1e7f7;font-size:20px;font-weight:620}
+.label b{padding:4px 11px;border-radius:6px;font-size:17px;color:#e8dcc9;background:#fff1d21b;border:1px solid #dbb89477}
+.label.right b{color:#efdcff;background:#b989f03a;border-color:#d2aaff7a}
+.left{left:45px}.right{left:663px}
+.paper{position:absolute;top:192px;width:572px;height:331px;border-radius:14px;overflow:hidden;border:1px solid #ddd3eb;box-shadow:0 15px 40px #100b204f;background:#fff}
+.openui-shot{position:absolute;width:908.8px;height:511.2px;max-width:none;left:-150px;top:-110px;display:block}
+#old{left:45px}
+#new{left:663px;border-color:#bea9e4}
+#highlight{position:absolute;left:680px;top:276px;width:358px;height:51px;border:2px solid #538676;z-index:4;border-radius:12px;pointer-events:none;box-shadow:0 0 0 4px #8fbda139}
+#shade{position:absolute;inset:0;background:linear-gradient(100deg,#2a4d3b53,#456e4e22)}
+#archive-dock{position:absolute;right:62px;top:142px;height:37px;border-radius:8px;padding:6px 11px;border:1px dashed #ae93bd;color:#f0e3f6;background:#342641;font-size:16px;font-weight:680}
+#token{position:absolute;z-index:6;display:flex;align-items:center;gap:9px;border-radius:9px;padding:7px 13px;min-width:160px;height:38px;background:#fff8ec;border:1px solid #e1c2a2;color:#492f42;font-size:17px;font-weight:710;box-shadow:0 7px 28px #25182f44;white-space:nowrap}
+#token b{font-size:14px;color:#735e66}
+#rib{position:absolute;left:633px;top:201px;height:321px;width:1px;background:#b795cf47}
+#actor{position:absolute;inset:0;width:1280px;height:720px;z-index:7;pointer-events:none}
+</style>
+<main id="stage">
+<div id="eyebrow"><b>刘大胆</b>　/　工作台实测</div>
+<h1>同一张客户页，两种交付</h1>
+<div class="label left"><b>修前</b>编号比业务更醒目</div>
+<div class="label right"><b>修后</b>打开先看下一步</div>
+<div class="paper" id="old"><img class="openui-shot" src="../证据/01-OpenUI修前首屏.png" alt="OpenUI：修前客户详情"></div>
+<div id="rib"></div>
+<div class="paper" id="new"><img class="openui-shot" src="../证据/02-OpenUI修后首屏.png" alt="OpenUI：修后客户详情"><div id="shade"></div></div>
+<i id="highlight"></i>
+<div id="archive-dock">档案详情</div>
+<div id="token"><b>客户编号</b> HJ-726</div>
+<canvas id="actor" width="2560" height="1440" aria-hidden="true"></canvas>
+</main>
+<script src="liu-dadan-stage.js"></script>
+<script>
+const stage=createPaperMapStage(document.querySelector('#actor'));
+const {g,runner,smo,ellipse}=stage;
+g.scale(2,2);
+const old=document.querySelector('#old'),newCard=document.querySelector('#new'),token=document.querySelector('#token');
+const shade=document.querySelector('#shade'),mark=document.querySelector('#highlight'),dock=document.querySelector('#archive-dock');
+const ease=(t,a,b)=>smo((t-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+window.at=(t)=>{
+  const establish=ease(t,0,.52),show=ease(t,.26,1.33);
+  old.style.transform='translateY('+16*(1-establish)+'px)';
+  newCard.style.clipPath='inset(0 '+100*(1-show)+'% 0 0 round 14px)';
+  newCard.style.transform='translateX('+18*(1-show)+'px)';
+  shade.style.opacity=1-ease(t,2.43,3.28);
+  const lifted=ease(t,1.52,1.83),fly=ease(t,1.8,2.83),settle=ease(t,2.78,3.00);
+  token.style.opacity=lifted*(1-settle);
+  token.style.transform='translate('+lerp(62,1049,fly)+'px,'+(lerp(301,141,fly)-Math.sin(fly*Math.PI)*59)+'px) rotate('+(-3*Math.sin(fly*Math.PI))+'deg) scale('+lerp(1,.73,fly)+')';
+  if(t>=2.88) dock.textContent='档案详情 · HJ-726';
+  else dock.textContent='档案详情';
+  dock.style.borderStyle=settle>.5?'solid':'dashed';
+  dock.style.backgroundColor=settle>.5?'#593d69':'#342641';
+  const highlight=ease(t,2.68,3.05);
+  mark.style.opacity=highlight;
+  mark.style.transform='scale('+(1-.06*(1-highlight))+')';
+  g.clearRect(0,0,1280,720);
+  const travel=ease(t,.08,.91), follow=ease(t,2.18,2.87), x=lerp(446,614,travel)+53*follow;
+  const walk=t>.08&&t<.90||t>2.19&&t<2.86;
+  const pose=walk?false:t>=1.45&&t<1.72?'ready':t>=1.72&&t<1.97?'tap':t>=1.97&&t<2.19?'aim':'read';
+  ellipse(x,620,34,5.5,'#120e226d');
+  runner(x,620,3,(walk?t*2.6:0),'side',0,1,pose);
+};
+</script>
+</html>

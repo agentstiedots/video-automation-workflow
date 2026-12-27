@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衡川 CRM · 销售工作台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="film">
+  <header id="eyebrow"><span><b>刘大胆</b><i></i>工作台实测</span><span id="mode-label"></span></header>
+  <section id="device" aria-label="衡川 CRM">
+    <div id="chrome"><i></i><i></i><i></i><span>销售工作台</span><small>演示数据</small></div>
+    <section class="openui-right-canvas"></section><output hidden></output>
+    <section id="drawer" aria-label="计量室改造商机详情" hidden>
+      <header><span>商机详情</span><button type="button" id="close-drawer" aria-label="关闭详情">×</button></header>
+      <h2>计量室改造</h2>
+      <p class="deal-meta"><b>方案评审</b><span>¥460,000</span></p>
+      <form id="followup-form">
+        <label for="note">记录跟进</label>
+        <textarea id="note" placeholder="输入本次跟进" maxlength="300" required></textarea>
+        <footer><button type="submit" id="save-followup" disabled>保存跟进</button><span id="save-status" role="status"></span></footer>
+      </form>
+    </section>
+  </section>
+  <canvas id="actor" width="3840" height="2160" aria-hidden="true"></canvas>
+</main>
+<script src="/renderer.js"></script>
+<script src="/models.js"></script>
+<script src="/liu-dadan-stage.js"></script>
+<script src="/actor.js"></script>
+<script>
+const args=new URLSearchParams(location.search);
+const mode=args.get('mode') === 'before' ? 'before' : 'after';
+const isDirectory=args.get('view') === 'directory';
+const canReopen=mode === 'after' && !isDirectory;
+const device = document.querySelector('#device');
+const drawer = document.querySelector('#drawer');
+const note = document.querySelector('#note');
+const save = document.querySelector('#save-followup');
+const saveStatus = document.querySelector('#save-status');
+const initialDocumentNotes = noteEvents();
+document.body.dataset.mode=mode;
+document.body.dataset.view=isDirectory ? 'directory' : 'customer';
+if (canReopen && initialDocumentNotes.length) document.body.dataset.readback='true';
+document.querySelector('#mode-label').textContent=mode==='before'?'修前':'修后';
+function render() {
+  const program = buildProgram(mode,isDirectory);
+  window.openuiEval(program,'ready');
+  window.activeOpenUIProgram=program;
+}
+const refreshReadMarker=()=>{
+  const first=document.querySelector('.rd-history li');
+  if (first && first.querySelector('time')?.textContent === '刚刚 · 宋青') first.classList.add('read-note');
+};
+new MutationObserver(refreshReadMarker).observe(document.querySelector('.openui-right-canvas'),{childList:true,subtree:true});
+if (args.has('bare')) document.body.dataset.bare='true';
+render();
+device.addEventListener('click', event => {
+  const target = event.target.closest('button');
+  if (!target) return;
+  if (target.matches('button.rd-row') && target.innerText.includes('计量室改造') && canReopen) {
+    event.preventDefault();
+    event.stopPropagation();
+    drawer.hidden=false;
+    return;
+  }
+  if (target.matches('[role="tab"]') && target.textContent.trim()==='客户目录' && canReopen) {
+    event.stopPropagation();
+    location.assign('?mode=after&view=directory');
+    return;
+  }
+  if (isDirectory && target.dataset.openRecord === customerId) {
+    event.stopPropagation();
+    location.assign('?mode=after&customer='+customerId);
+  }
+},true);
+document.querySelector('#close-drawer').addEventListener('click', () => {
+  drawer.hidden=true;
+  note.value='';
+  save.disabled=true;
+  saveStatus.textContent='';
+});
+note.addEventListener('input',()=>{save.disabled=!note.value.trim();saveStatus.textContent='';});
+document.querySelector('#followup-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const content=note.value.trim();
+  if (!content || save.disabled) return;
+  const notes=noteEvents();
+  const newNote={when:'刚刚 · 宋青',title:content,detail:'商机跟进 · 计量室改造'};
+  localStorage.setItem(noteKey,J([newNote,...notes]));
+  save.disabled=true;
+  saveStatus.textContent='已保存';
+  render();
+});
+</script>
+</body>
+</html>

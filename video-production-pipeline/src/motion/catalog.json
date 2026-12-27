@@ -1,0 +1,6 @@
+[
+  {"id":"MotionContactTrace","label":"笔尖接触后路径生成","use":["motion","路径","笔触","描线","因果"],"desc":"工具从接触点沿路径移动，笔迹紧贴工具末端，新路径可继续承载物件。","file":"motion/ContactTrace.tsx"},
+  {"id":"MotionSourceFocus","label":"原始回显行露出与停读","use":["motion","代码","实录","证据","对焦"],"desc":"本地录屏中的指定行被裁出并遮罩揭开，关键回显出现后保持在原坐标。","file":"motion/SourceFocus.tsx"},
+  {"id":"MotionMetricTurn","label":"定点替换实测数字","use":["motion","数字","核验","前后对照"],"desc":"合计数字留在原位，在同一个窗口内交替露出两个原始实测值。","file":"motion/MetricTurn.tsx"},
+  {"id":"MotionEvidenceDock","label":"原位核验回执","use":["motion","原位核验","回执","双对象","实录"],"desc":"回执从所核对物件的边缘展开，写明双方和判定，可嵌真实回显裁片。","file":"motion/EvidenceDock.tsx"}
+]

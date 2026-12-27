@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key><string>BoldVoice</string>
+    <key>CFBundleDisplayName</key><string>大胆口播</string>
+    <key>CFBundleName</key><string>大胆口播</string>
+    <key>CFBundleIconFile</key><string>Voice.icns</string>
+    <key>CFBundleIdentifier</key><string>local.liudadan.BoldVoice</string>
+    <key>CFBundleVersion</key><string>3</string>
+    <key>CFBundleShortVersionString</key><string>1.2</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>录音时，仅用本机中文识别跟随你的朗读和跳读，高亮当前位置。不同意也能录音。</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>你点击“开始录音”后，用系统麦克风录制真人口播。原声和处理版只保存在这台 Mac 上。</string>
+</dict>
+</plist>

@@ -1,0 +1,167 @@
+{
+  "provenance": "Foundry 第三期 v5 教学样例，非 Foundry 实录数据",
+  "time_scope": "同一示例日期和时区，按实际开工时间含、完工时间不含筛选",
+  "focus_work_order_id": "WO-017",
+  "work_orders": [
+    {
+      "work_order_id": "WO-017",
+      "device_id": "M-17",
+      "start_time": "09:20",
+      "end_time": "09:34"
+    },
+    {
+      "work_order_id": "WO-018",
+      "device_id": "M-18",
+      "start_time": "10:00",
+      "end_time": "10:10"
+    }
+  ],
+  "temperature_readings": [
+    {
+      "device_id": "M-17",
+      "reading_time": "09:18",
+      "temperature_c": 90
+    },
+    {
+      "device_id": "M-17",
+      "reading_time": "09:20",
+      "temperature_c": 78
+    },
+    {
+      "device_id": "M-17",
+      "reading_time": "09:27",
+      "temperature_c": 84
+    },
+    {
+      "device_id": "M-17",
+      "reading_time": "09:32",
+      "temperature_c": 81
+    },
+    {
+      "device_id": "M-17",
+      "reading_time": "09:34",
+      "temperature_c": 87
+    },
+    {
+      "device_id": "M-18",
+      "reading_time": "09:27",
+      "temperature_c": 97
+    }
+  ],
+  "excel": {
+    "worksheet": "工艺参数",
+    "headers": [
+      "机台编号",
+      "温度上限（℃）"
+    ],
+    "rows": [
+      {
+        "machine_id": "m-17",
+        "limit_c": 80
+      },
+      {
+        "machine_id": "m-18",
+        "limit_c": 85
+      }
+    ]
+  },
+  "normalized_limits": [
+    {
+      "device_id": "M-17",
+      "limit_c": 80,
+      "excel_source_id": "m-17"
+    },
+    {
+      "device_id": "M-18",
+      "limit_c": 85,
+      "excel_source_id": "m-18"
+    }
+  ],
+  "included_readings": [
+    {
+      "work_order_id": "WO-017",
+      "device_id": "M-17",
+      "reading_time": "09:20",
+      "temperature_c": 78
+    },
+    {
+      "work_order_id": "WO-017",
+      "device_id": "M-17",
+      "reading_time": "09:27",
+      "temperature_c": 84
+    },
+    {
+      "work_order_id": "WO-017",
+      "device_id": "M-17",
+      "reading_time": "09:32",
+      "temperature_c": 81
+    }
+  ],
+  "excluded_readings": [
+    {
+      "work_order_id": "WO-017",
+      "device_id": "M-17",
+      "reading_time": "09:18",
+      "temperature_c": 90,
+      "reason": "开工前"
+    },
+    {
+      "work_order_id": "WO-017",
+      "device_id": "M-17",
+      "reading_time": "09:34",
+      "temperature_c": 87,
+      "reason": "达到完工边界"
+    },
+    {
+      "work_order_id": "WO-017",
+      "device_id": "M-18",
+      "reading_time": "09:27",
+      "temperature_c": 97,
+      "reason": "设备号不匹配"
+    }
+  ],
+  "output_rows": [
+    {
+      "work_order_id": "WO-017",
+      "device_id": "M-17",
+      "start_time": "09:20",
+      "end_time": "09:34",
+      "max_recorded_c": 84,
+      "limit_c": 80,
+      "difference_c": 4,
+      "status": "超上限"
+    },
+    {
+      "work_order_id": "WO-018",
+      "device_id": "M-18",
+      "start_time": "10:00",
+      "end_time": "10:10",
+      "max_recorded_c": null,
+      "limit_c": 85,
+      "difference_c": null,
+      "status": "待判断"
+    }
+  ],
+  "trace": {
+    "max_recorded_c": [
+      {
+        "work_order_id": "WO-017",
+        "device_id": "M-17",
+        "reading_time": "09:27",
+        "temperature_c": 84
+      }
+    ],
+    "limit_c": [
+      {
+        "device_id": "M-17",
+        "limit_c": 80,
+        "excel_source_id": "m-17"
+      },
+      {
+        "device_id": "M-18",
+        "limit_c": 85,
+        "excel_source_id": "m-18"
+      }
+    ]
+  }
+}

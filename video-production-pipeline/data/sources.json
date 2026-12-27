@@ -1,0 +1,62 @@
+{
+  "github": {
+    "trending": [
+      { "label": "GitHub 日榜 · 全语言", "url": "https://github.com/trending?since=daily" },
+      { "label": "GitHub 日榜 · TypeScript", "url": "https://github.com/trending/typescript?since=daily" }
+    ]
+  },
+  "rss": [
+    { "label": "Hacker News", "url": "https://hnrss.org/frontpage", "weight": 1.5 },
+    { "label": "GitHub Blog", "url": "https://github.blog/feed/", "weight": 1 },
+    { "label": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "weight": 2 },
+    { "label": "机器之心", "url": "https://www.jiqizhixin.com/rss", "weight": 1 }
+  ],
+  "frameworks": {
+    "vibe coding": [
+      "vibe coding",
+      "vibe-coding",
+      "cursor",
+      "claude code",
+      "codex",
+      "copilot",
+      "windsurf",
+      "cline",
+      "aider",
+      "gemini cli",
+      "ai coding",
+      "ai 编程"
+    ],
+    "Agent": [
+      "agent",
+      "agents",
+      "agentic",
+      "mcp",
+      "model context protocol",
+      "tool use",
+      "multi-agent",
+      "langgraph",
+      "crewai",
+      "autogen",
+      "a2a"
+    ],
+    "企业本体论": [
+      "ontology",
+      "本体",
+      "knowledge graph",
+      "知识图谱",
+      "semantic layer",
+      "语义层",
+      "metadata",
+      "元数据",
+      "data model",
+      "rag",
+      "embedding",
+      "vector database"
+    ]
+  },
+  "scoring": {
+    "framework_hit": 2,
+    "fresh_within_days": 3,
+    "top_n": 5
+  }
+}

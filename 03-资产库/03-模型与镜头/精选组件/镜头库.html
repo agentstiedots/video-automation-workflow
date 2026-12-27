@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>精选镜头 · 刘大胆剪辑台</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 5vw 50px;max-width:1500px;background:#f6f6f3;color:#1e2529;font:15px/1.65 -apple-system,"PingFang SC",sans-serif}
+header,footer,nav,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c5cbc8;padding-bottom:14px;font-weight:600}
+i{display:inline-block;background:#e55431;width:13px;height:13px;margin-right:8px;transform:skew(-15deg)}
+h1{font-size:clamp(30px,4vw,54px);margin:25px 0 5px;letter-spacing:-.035em}h2{margin:0;font-size:22px}
+nav{margin:0 0 24px}p{margin:8px 0}small,span,footer{font-size:13px;color:#606a6e}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3vw;row-gap:36px}
+article{min-width:0;border-top:2px solid #263038;padding-top:13px;scroll-margin:20px}
+.line{margin-bottom:10px}video{width:100%;display:block;aspect-ratio:16/9;background:#e1e5e5;cursor:pointer;object-fit:contain}
+a,button{color:inherit;text-underline-offset:4px;cursor:pointer;font:inherit}button{border:1px solid #c6cccb;background:transparent;border-radius:6px;padding:5px 12px;font-size:14px}button:hover,button[aria-pressed=true]{color:white;background:#27343b;border-color:#27343b}
+.tools{justify-content:flex-start;margin:12px 0 5px;gap:7px}input{flex:1;min-width:58px;accent-color:#d44626;width:80px}b{font-weight:600}code{font:13px ui-monospace,monospace;color:#af3d21}details{border-top:1px solid #d9dddb;padding-top:8px;margin-top:12px}summary{cursor:pointer;font-weight:500}details p{font-size:14px}details a{margin-right:18px}footer{margin-top:40px;border-top:1px solid #d9dddb;padding-top:20px}nav div{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:810px){main{grid-template-columns:100%}body{padding:18px 4vw}h2{font-size:19px}.tools button{padding:5px 8px}.tools{gap:5px}.line{gap:6px}}
+</style>
+<header><b><i></i>刘大胆　/　剪辑台</b><a href="../../../video-production-pipeline/src/paper-map/preview.html">纸地图实验 ↗</a></header>
+<h1>精选镜头</h1>
+<nav><span>原片选段 · 静音循环 · 可逐帧查看　/　24 fps</span><div id="filters"></div></nav>
+<main></main>
+<footer>先看动作，再换成本期原件。样片展示原项目，提取的代码只负责其中一个动作。<a href="README.md">接入与取舍记录 ↗</a></footer>
+<script src="目录.js"></script>
+<script>
+const main=document.querySelector('main');
+for(const [i,s] of shots.entries()){
+ const a=document.createElement('article');
+ a.id=s.id;
+ a.innerHTML=`<div class="line"><h2><code>0${i+1}</code>　${s.label}</h2><span>${s.group}　/　${s.tool}</span></div>
+ <video playsinline muted preload="metadata" aria-label="${s.label}" src="${s.video}"></video>
+ <div class="tools"><button>播放</button><button aria-label="上一帧">−1 帧</button><input aria-label="播放位置" type="range" step="1"><button aria-label="下一帧">+1 帧</button><code></code></div>
+ <small>${s.note}</small><p>${s.desc}</p>
+ <details><summary>怎么复用　<code>${s.id}</code></summary>
+ <p>${s.edit}</p><p><b>慎用　</b>${s.stop}</p>
+ <a href="${s.file}">组件源码</a><a href="${s.ref}">原镜实现</a><a href="${s.video}">完整片段</a></details>`;
+ main.append(a);
+ const v=a.querySelector('video'),[play,back,next]=a.querySelectorAll('button'),r=a.querySelector('input'),label=a.querySelector('.tools code');
+ const lo=Math.ceil(24*s.from),hi=Math.ceil(24*s.to)-1;
+ r.min=lo;r.max=hi;
+ function update(){const n=Math.floor(v.currentTime*24+.001);r.value=n;label.textContent=(n/24).toFixed(2)+'s'}
+ function seek(n){v.currentTime=(Math.max(lo,Math.min(hi,n))+.01)/24;update()}
+ v.onloadedmetadata=()=>seek(Math.floor(s.poster*24));
+ v.ontimeupdate=update;
+ function tick(){if(v.paused)return;if(v.currentTime>=s.to-.01)seek(lo);update();requestAnimationFrame(tick)}
+ v.onplay=()=>{play.textContent='暂停';requestAnimationFrame(tick)};
+ v.onpause=()=>{play.textContent='播放'};
+ v.onended=()=>{seek(lo);v.play()};
+ v.onclick=play.onclick=()=>{if(!v.paused)return v.pause();main.querySelectorAll('video').forEach(other=>other.pause());if(!a.dataset.started||+r.value>=hi)seek(lo);a.dataset.started='1';v.play()};
+ function scrub(n){a.dataset.started='1';v.pause();seek(n)}
+ back.onclick=()=>scrub(+r.value-1);next.onclick=()=>scrub(+r.value+1);r.oninput=()=>scrub(+r.value);
+}
+for(const type of ['全部',...new Set(shots.map(s=>s.group))]){
+ const b=document.createElement('button');b.textContent=type;b.setAttribute('aria-pressed',type==='全部');
+ b.onclick=()=>{document.querySelectorAll('nav button').forEach(o=>o.setAttribute('aria-pressed',o===b));shots.forEach(s=>{const a=document.getElementById(s.id);a.hidden=type!=='全部'&&type!==s.group;if(a.hidden)a.querySelector('video').pause()})};
+ document.getElementById('filters').append(b);
+}
+</script></html>

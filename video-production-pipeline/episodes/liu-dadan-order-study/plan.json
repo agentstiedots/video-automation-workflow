@@ -1,0 +1,37 @@
+{
+  "title": "一张订单，为什么要敲两遍？",
+  "question": "采购员已经录过的内容，为什么销售还要照着敲一次？",
+  "answer": "跨公司传过来的是 PDF。把它交给系统提取，再由人核对，可以省掉第二次逐字录入。",
+  "anchor": "321456。A 和 B 两遍相同键序，第三次只拖文件，原单与提取结果的号码仍然一样。",
+  "fps": 24, "frames": 610, "width": 1920, "height": 1080,
+  "sources": {
+    "demo": {
+      "file": "../../../output/liu-dadan-order-study-archive/03-proof/learning.mp4",
+      "scope": "SAP Learning 39 秒原单、234 秒同一 PDF 与提取字段。仅证明示例结果。非 Serax 实录。",
+      "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-automation-and-analytics/creating-sales-order-automatic-extraction-4x9-_b44326f7-365b-420d-93d2-56254443f4b9"
+    },
+    "model": {
+      "file": "console.py",
+      "scope": "原创立体示意。两台设备、按键、拖放和确认键代表流程，非 SAP 界面。Serax 案例支持 PDF 拖入及人工复核，不证明每次都准确，也未说明采购单号必须手敲。",
+      "url": "https://news.sap.com/2025/05/serax-reduces-manual-work-sap-business-ai/"
+    },
+    "voice": {
+      "file": "../../../output/liu-dadan-order-study-archive/03-proof/AI时代的SAP-V4-MiniMax-1.10倍.wav",
+      "scope": "V4 原有配音，全片 [909,1519) 帧。SRT 取同名文件第 21–33 条。"
+    },
+    "keys": {"file":"../../../03-资产库/04-配乐与音效/纸声与按键.wav","scope":"本地自制按键与纸声，0.97–1.94 秒。"},
+    "latch": {"file":"../../../03-资产库/04-配乐与音效/企业软件拟音/原时码音效库.flac","scope":"本地自制滑动与卡扣声，41.69、112.94 秒。"}
+  },
+  "beats": [
+    {"start":0,"end":33,"name":"第一下","action":"微距看 3 键沉下","sound":"键程到底","source":"model"},
+    {"start":33,"end":86,"name":"采购方开单","action":"从 3 开始逐个补齐 321456，确认","sound":"六个接触点","source":"model","watch":[460,180,960,320]},
+    {"start":86,"end":169,"name":"文件过手","action":"原单取自课程，放大单号重新排版。PDF 从暖色桌面滑至深色的 B 端","sound":"纸面掠过","source":"demo"},
+    {"start":169,"end":230,"name":"销售方再录","action":"B 从空白开始，原样再敲一遍","sound":"复现同一键序","source":"model","watch":[460,180,960,320]},
+    {"start":230,"end":310,"name":"一张订单","action":"同一张原单，镜头退开露出两台机器","sound":"纸声后暂停","source":"model"},
+    {"start":310,"end":394,"name":"两次劳动","action":"两组数字先后重现，用相同的键序表现两个岗位的重复劳动","sound":"左右呼应，突然停","source":"model"},
+    {"start":394,"end":493,"name":"换个动作","action":"只留下 B 端，显示「改用 AI 读单」。光标移向原单，数字键保持静止","sound":"落下前让出口播","source":"model"},
+    {"start":493,"end":541,"name":"拖入","action":"文件跟随光标落到读单区，六位同时点亮","sound":"纸滑入，整排按键声消失","source":"model"},
+    {"start":541,"end":578,"name":"对原件","action":"核对 234 秒原画中两处 321456，标明原件裁切","sound":"让出读数时间","source":"demo"},
+    {"start":578,"end":610,"name":"人确认","action":"沿用拖放的光标，移到确认键。键帽下沉四帧，松开后停止。","sound":"单独的机械落键","source":"model"}
+  ]
+}

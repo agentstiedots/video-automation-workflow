@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刘大胆 · 纸地图动效组件库</title>
+<link rel="stylesheet" href="preview.css">
+<script defer src="stage.js"></script>
+<script defer src="ontology.js"></script>
+<script defer src="world.js"></script>
+<script defer src="route-convergence.js"></script>
+<script defer src="components.js"></script>
+<script defer src="catalog.cjs"></script>
+<script defer src="preview.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <p>刘大胆的动效组件库</p>
+    <h1>纸地图动效</h1>
+  </div>
+  <a href="README.md">查看接入说明</a>
+</header>
+<main>
+  <aside>
+    <label for="search">按画面里的物件或动作检索</label>
+    <input id="search" type="search" placeholder="例如 图谱、回执、跟拍">
+    <nav aria-label="组件目录" id="items"></nav>
+    <p id="empty" hidden>没有匹配的组件。</p>
+  </aside>
+  <article id="component">
+    <div class="heading">
+      <div>
+        <p id="source"></p>
+        <h2 id="name"></h2>
+      </div>
+      <code id="code"></code>
+    </div>
+    <canvas id="stage" width="1280" height="720" aria-label="所选动效的画面预览"></canvas>
+    <div class="transport">
+      <button id="play" type="button">播放</button>
+      <input id="seek" type="range" min="0" max="4.1" step="0.01" value="0" aria-label="预览进度">
+      <output id="time"></output>
+    </div>
+    <p id="description"></p>
+    <details>
+      <summary>试换本期数据与动作时间</summary>
+      <p id="fields"></p>
+      <label class="sr-only" for="data">组件输入与时序 JSON</label>
+      <textarea id="data" rows="14" spellcheck="false"></textarea>
+      <div class="actions">
+        <button type="button" id="apply">预览修改</button>
+        <button type="button" id="reset">恢复样例</button>
+        <output id="status" role="status"></output>
+      </div>
+    </details>
+  </article>
+</main>
+</body>
+</html>

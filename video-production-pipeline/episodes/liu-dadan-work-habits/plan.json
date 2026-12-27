@@ -1,0 +1,134 @@
+{
+  "title": "年会还剩 600 元，能再请一个人吗？",
+  "question": "多一个人要加一桌，原预算够用吗？",
+  "answer": "换到 1600 元每桌，81 人仍是 19400 元。",
+  "anchor": "第九桌与 19400 元",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 768,
+  "beats": [
+    {
+      "start": 0,
+      "end": 72,
+      "name": "第 81 个人",
+      "action": "从八张满桌变成九桌，最后一桌只坐一人",
+      "sound": "第九桌出现时落键",
+      "source": "hall"
+    },
+    {
+      "start": 72,
+      "end": 144,
+      "name": "试算起点",
+      "action": "看清人数、桌数、餐标和总预算",
+      "sound": "翻页",
+      "source": "bill"
+    },
+    {
+      "start": 144,
+      "end": 207,
+      "name": "修改人数",
+      "action": "光标点击加号，80 变 81",
+      "sound": "第 182 帧按下",
+      "source": "bill"
+    },
+    {
+      "start": 207,
+      "end": 267,
+      "name": "越过预算",
+      "action": "看清 9 桌费用与超支额",
+      "sound": "停下读数字",
+      "source": "extra"
+    },
+    {
+      "start": 267,
+      "end": 337,
+      "name": "谁来坐",
+      "action": "回到第九桌，已有一席，余九席",
+      "sound": "落键后留白",
+      "source": "extra"
+    },
+    {
+      "start": 337,
+      "end": 416,
+      "name": "调整餐标",
+      "action": "选 1600 元的菜单，所有桌一起换价",
+      "sound": "第 382 帧点击",
+      "source": "new"
+    },
+    {
+      "start": 416,
+      "end": 480,
+      "name": "回到原价",
+      "action": "相同的位置，对齐总价",
+      "sound": "确认卡扣",
+      "source": "new"
+    },
+    {
+      "start": 480,
+      "end": 552,
+      "name": "保存方案",
+      "action": "出现已导出的真实方案文本",
+      "sound": "纸声",
+      "source": "note"
+    },
+    {
+      "start": 552,
+      "end": 684,
+      "name": "如何复用",
+      "action": "展示普通人可以交给 AI 的要求与模拟条件",
+      "sound": "打字声，停下留读",
+      "source": "page"
+    },
+    {
+      "start": 684,
+      "end": 768,
+      "name": "留下问题",
+      "action": "81 人加到 86 人。席位增加，总价不变",
+      "sound": "翻页后留白",
+      "source": "again"
+    }
+  ],
+  "sources": {
+    "hall": {
+      "file": "../../../output/liu-dadan-work-habits-archive/04-motion/full80.png",
+      "scope": "本期模拟报价，离线 Chrome 实测。年会预算单 80 人，舞台及席位"
+    },
+    "bill": {
+      "file": "../../../output/liu-dadan-work-habits-archive/04-motion/full80.png",
+      "scope": "本期模拟报价，离线 Chrome 实测。80 人成本对照"
+    },
+    "extra": {
+      "file": "../../../output/liu-dadan-work-habits-archive/04-motion/full81.png",
+      "scope": "本期模拟报价，离线 Chrome 实测。同一页增加一人"
+    },
+    "new": {
+      "file": "../../../output/liu-dadan-work-habits-archive/04-motion/save81.png",
+      "scope": "本期模拟报价，离线 Chrome 实测。81 人改为每桌 1600"
+    },
+    "again": {
+      "file": "../../../output/liu-dadan-work-habits-archive/04-motion/save86.png",
+      "scope": "本期模拟报价，离线 Chrome 实测。86 人九桌，每桌1600"
+    },
+    "note": {
+      "file": "../../../output/liu-dadan-work-habits-archive/04-motion/年会方案-81人.txt",
+      "scope": "本期模拟报价，离线 Chrome 实测。保存方案真实导出"
+    },
+    "page": {
+      "file": "../../../output/liu-dadan-work-habits/年会预算.html",
+      "scope": "本期用 AI 制作的单文件试算，展示提示词是复现示例，非聊天记录"
+    },
+    "engine": {
+      "file": "vangle/tangle.js",
+      "scope": "vangle 0.4.0，MIT，见 vangle/LICENSE，用于数字与结果联动"
+    },
+    "keys": {
+      "file": "../../../03-资产库/04-配乐与音效/纸声与按键.wav",
+      "scope": "项目既有按键与纸声，不含音乐"
+    },
+    "click": {
+      "file": "../../../03-资产库/04-配乐与音效/企业软件拟音/原时码音效库.flac",
+      "scope": "项目既有卡扣与滑动声"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+.plan-heading{position:absolute;left:64px;top:39px;padding:16px 88px 14px 17px;z-index:2;background:linear-gradient(90deg,#f4f8fefc 0%,#f4f8fefa 91%,#f4f8fe00 100%);color:#152940}
+.plan-heading>div{color:#2457a4;font-size:22px;font-weight:700}
+.plan-heading h1{font-size:54px;line-height:1.11;margin:8px 0 8px;font-weight:750;letter-spacing:-1.8px}
+.plan-heading>span{font-family:Menlo,monospace;font-size:22px;color:#45617a;font-weight:600}

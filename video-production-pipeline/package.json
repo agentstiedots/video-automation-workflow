@@ -1,0 +1,33 @@
+{
+  "name": "aivideo-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "视频项目与渲染组件",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "previews": "node scripts/render-previews.mjs",
+    "radar": "node scripts/radar.mjs",
+    "tts": "node scripts/tts.mjs",
+    "record": "node scripts/record.mjs",
+    "publish": "node scripts/publish.mjs",
+    "studio:library": "vite --config studio/vite.config.ts"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@remotion/cli": "4.0.544",
+    "@remotion/motion-blur": "4.0.544",
+    "@remotion/player": "4.0.544",
+    "@remotion/transitions": "4.0.544",
+    "msedge-tts": "2.1.1",
+    "playwright": "1.65.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.544"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.6"
+  }
+}
